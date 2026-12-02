@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeLearn – Study Any Coding Language</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+</head>
+<body>
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">&#9654;</span> CodeLearn
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero" data-i18n="navHome">Home</a></li>
+    <li><a href="#languages" data-i18n="navLanguages">Languages</a></li>
+    <li><a href="#lesson-section" data-i18n="navLessons">Lessons</a></li>
+    <li><a href="#quiz-section" data-i18n="navQuiz">Quiz</a></li>
+    <li><a href="#playground" data-i18n="navPlayground">Playground</a></li>
+  </ul>
+  <select id="uiLangSelect" class="ui-lang-select" aria-label="Interface language" onchange="setUiLang(this.value)">
+    <option value="en">🇺🇸 EN</option>
+    <option value="tl">🇵🇭 FIL</option>
+    <option value="ja">🇯🇵 日本語</option>
+    <option value="ko">🇰🇷 한국어</option>
+    <option value="id">🇮🇩 ID</option>
+  </select>
+  <div class="nav-user" id="navUser" style="display:none">
+    <div style="display:flex;align-items:center;gap:.6rem;padding-left:.15rem;">
+      <div class="nav-avatar" id="navAvatar"></div>
+      <span class="nav-username" id="navUsername"></span>
+      <span class="nav-xp" id="navXp">⚡ 0 XP</span>
+    </div>
+    <button class="nav-logout" onclick="logout()">Log out</button>
+  </div>
+  <button class="nav-cta" id="navCta" data-magnetic onclick="document.getElementById('languages').scrollIntoView({behavior:'smooth'})">Start Learning</button>
+</nav>
+
+<!-- ====== LANGUAGE SUB-NAVBAR (W3Schools-style) ====== -->
+<div class="lang-subnav" id="langSubnav"></div>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="hero">
+  <canvas id="hero3dCanvas" aria-hidden="true"></canvas>
+  <div class="hero-halftone" aria-hidden="true"></div>
+  <div class="hero-content">
+    <span class="badge">🚀 Free &amp; Interactive</span>
+    <h1>Learn to Code.<br><span class="gradient-text" id="heroTyping">Any Language.</span><span class="typing-cursor" aria-hidden="true">|</span><br>Your Pace.</h1>
+    <p class="hero-sub">Pick a programming language, follow structured lessons, and test your knowledge with quizzes. All in one place.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" data-magnetic onclick="document.getElementById('languages').scrollIntoView({behavior:'smooth'})">Browse Languages</button>
+      <button class="btn-ghost" data-magnetic onclick="document.getElementById('playground').scrollIntoView({behavior:'smooth'})">Try Playground</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>10+</span><small>Languages</small></div>
+      <div class="stat"><span>50+</span><small>Lessons</small></div>
+      <div class="stat"><span>100+</span><small>Quizzes</small></div>
+    </div>
+  </div>
+  <div class="hero-code">
+    <div class="code-window">
+      <div class="code-window-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="code-window-title">hello_world.py</span>
+      </div>
+      <pre class="code-preview" id="heroCode"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ====== INFINITE MARQUEE ====== -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <span>PYTHON</span><span class="marquee-sep">—</span>
+    <span>JAVASCRIPT</span><span class="marquee-sep">—</span>
+    <span>JAVA</span><span class="marquee-sep">—</span>
+    <span>C++</span><span class="marquee-sep">—</span>
+    <span>C#</span><span class="marquee-sep">—</span>
+    <span>HTML5</span><span class="marquee-sep">—</span>
+    <span>CSS3</span><span class="marquee-sep">—</span>
+    <span>TYPESCRIPT</span><span class="marquee-sep">—</span>
+    <span>RUST</span><span class="marquee-sep">—</span>
+    <span>GO</span><span class="marquee-sep">—</span>
+    <span>PYTHON</span><span class="marquee-sep">—</span>
+    <span>JAVASCRIPT</span><span class="marquee-sep">—</span>
+    <span>JAVA</span><span class="marquee-sep">—</span>
+    <span>C++</span><span class="marquee-sep">—</span>
+    <span>C#</span><span class="marquee-sep">—</span>
+    <span>HTML5</span><span class="marquee-sep">—</span>
+    <span>CSS3</span><span class="marquee-sep">—</span>
+    <span>TYPESCRIPT</span><span class="marquee-sep">—</span>
+    <span>RUST</span><span class="marquee-sep">—</span>
+    <span>GO</span><span class="marquee-sep">—</span>
+  </div>
+</div>
+
+<!-- ====== LANGUAGES ====== -->
+<section class="section" id="languages">
+  <div class="section-header">
+    <h2>Choose a Language</h2>
+    <p>Start with any language. Each comes with lessons and a quiz.</p>
+  </div>
+  <div class="lang-grid" id="langGrid"></div>
+</section>
+
+<!-- ====== LESSONS ====== -->
+<section class="section lesson-bg" id="lesson-section" style="display:none">
+  <div class="section-header">
+    <h2>📖 <span id="lessonLangTitle">Python</span> Tutorial</h2>
+    <p>Structured explanations, examples, and reference tables — click any topic to learn</p>
+    <div class="lesson-progress-wrap">
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+      <span class="lesson-progress-text" id="lessonProgressText">0 / 0 topics completed</span>
+    </div>
+  </div>
+  <div class="lesson-layout">
+    <div class="lesson-sidebar" id="lessonSidebar"></div>
+    <div class="lesson-content" id="lessonContent">
+      <div class="lesson-placeholder">
+        <span>👈</span>
+        <p>Select a topic from the sidebar to begin</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== QUIZ ====== -->
+<section class="section" id="quiz-section">
+  <div class="section-header">
+    <h2>🧠 Quiz: <span id="quizLangTitle">Python</span></h2>
+    <p>Test your knowledge after each lesson</p>
+  </div>
+  <div class="quiz-container" id="quizContainer">
+    <div class="quiz-start-screen" id="quizStartScreen">
+      <div class="quiz-icon">🎯</div>
+      <h3>Ready to test yourself?</h3>
+      <p>Select a language above, then start the quiz!</p>
+      <button class="btn-primary" onclick="startQuiz()">Start Quiz</button>
+      <div class="quiz-history" id="quizHistory"></div>
+    </div>
+    <div class="quiz-active" id="quizActive" style="display:none">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+      <div class="quiz-meta">
+        <span id="quizProgressText">Question 1 of 5</span>
+        <span class="quiz-score-live">Score: <b id="quizScoreLive">0</b></span>
+      </div>
+      <div class="quiz-question-card" id="quizQuestionCard">
+        <h3 id="quizQuestion"></h3>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+    </div>
+    <div class="quiz-result" id="quizResult" style="display:none">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <h3 id="resultTitle"></h3>
+      <p id="resultDesc"></p>
+      <div class="result-score"><span id="resultScore"></span></div>
+      <button class="btn-primary" onclick="startQuiz()">Try Again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PLAYGROUND ====== -->
+<section class="section playground-bg" id="playground">
+  <div class="section-header">
+    <h2>🛝 Code Playground</h2>
+    <p>Write code, see the output instantly — no setup needed</p>
+  </div>
+  <div class="playground-container">
+    <div class="playground-toolbar">
+      <select id="pgLang" onchange="changePgLang()">
+        <option value="python">Python</option>
+        <option value="javascript">JavaScript</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS + HTML</option>
+        <option value="java">Java</option>
+        <option value="cpp">C++</option>
+      </select>
+      <button class="btn-run" onclick="runCode()">▶ Run</button>
+      <button class="btn-reset" id="pgSaveBtn" onclick="savePlaygroundSnippet()">💾 Save</button>
+      <button class="btn-reset" onclick="resetCode()">↺ Reset</button>
+    </div>
+    <div class="playground-panels">
+      <div class="panel">
+        <div class="panel-label">Editor</div>
+        <textarea id="codeEditor" spellcheck="false"></textarea>
+      </div>
+      <div class="panel">
+        <div class="panel-label">Output</div>
+        <div class="output-box" id="outputBox">
+          <span class="output-hint">Click ▶ Run to see output</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="footer-logo"><span class="logo-icon">&#9654;</span> CodeLearn</div>
+  <p>Built for learners. Free forever. 💙</p>
+  <div class="footer-links">
+    <a href="#hero">Home</a> · <a href="#languages">Languages</a> · <a href="#quiz-section">Quiz</a> · <a href="#playground">Playground</a>
+  </div>
+</footer>
+
+<div class="xp-toast" id="xpToast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="db.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // ---- Supabase Auth guard (with local fallback if Supabase keys aren't set yet) ----
+  (async function() {
+    let name = null;
+
+    if (supabaseClient) {
+      // Wait for the auth state to settle (handles token recovery from storage)
+      const { data } = await supabaseClient.auth.getSession();
+      let session = data && data.session;
+
+      // If no session yet, give onAuthStateChange a moment to pick it up
+      if (!session) {
+        session = await new Promise((resolve) => {
+          const { data: listener } = supabaseClient.auth.onAuthStateChange((_event, s) => {
+            listener.subscription.unsubscribe();
+            resolve(s);
+          });
+          // Timeout: if no session after 1.5s, resolve null
+          setTimeout(() => resolve(null), 1500);
+        });
+      }
+
+      if (session) {
+        const u = session.user;
+        const emailLower = (u.email || "").toLowerCase();
+        const banned = JSON.parse(localStorage.getItem("cl_banned_emails") || "[]");
+        const deleted = JSON.parse(localStorage.getItem("cl_deleted_emails") || "[]");
+
+        // Verify profile still exists and isn't banned in Supabase
+        const { data: prof, error: profErr } = await supabaseClient
+          .from("profiles")
+          .select("id, is_banned")
+          .eq("id", u.id)
+          .maybeSingle();
+
+        const isDeleted = deleted.includes(emailLower) || (!profErr && !prof);
+        const isBanned = banned.includes(emailLower) || (prof && prof.is_banned);
+
+        if (isDeleted || isBanned) {
+          try { await DB.init(); if (DB.deleteUserData && isDeleted) await DB.deleteUserData(emailLower); } catch (_) {}
+          await supabaseClient.auth.signOut();
+          localStorage.removeItem("cl_user");
+          sessionStorage.removeItem("cl_session_logged");
+          window.location.href = isDeleted ? "login.html?deleted=1" : "login.html?banned=1";
+          return;
+        }
+
+        // Re-check when user switches back to this tab so deleted/banned sessions get kicked immediately
+        document.addEventListener("visibilitychange", async () => {
+          if (document.hidden) return;
+          const { data: pCheck, error: pErr } = await supabaseClient
+            .from("profiles")
+            .select("id, is_banned")
+            .eq("id", u.id)
+            .maybeSingle();
+          if ((!pErr && !pCheck) || (pCheck && pCheck.is_banned)) {
+            if (!pErr && !pCheck && DB.deleteUserData) {
+              try { await DB.init(); await DB.deleteUserData(emailLower); } catch (_) {}
+            }
+            await supabaseClient.auth.signOut();
+            localStorage.removeItem("cl_user");
+            sessionStorage.removeItem("cl_session_logged");
+            window.location.href = (!pErr && !pCheck) ? "login.html?deleted=1" : "login.html?banned=1";
+          }
+        });
+
+        name = (u.user_metadata && u.user_metadata.full_name) || u.email.split("@")[0];
+        localStorage.setItem("cl_user", JSON.stringify({ name, email: u.email, loginTime: Date.now() }));
+        if (sessionStorage.getItem("cl_session_logged") !== u.id) {
+          sessionStorage.setItem("cl_session_logged", u.id);
+          try {
+            const logs = JSON.parse(localStorage.getItem("cl_auth_logs") || "[]");
+            logs.push({ time: Date.now(), event: "login", email: u.email, name, method: "session" });
+            if (logs.length > 200) logs.splice(0, logs.length - 200);
+            localStorage.setItem("cl_auth_logs", JSON.stringify(logs));
+          } catch (_) {}
+          Promise.allSettled([
+            supabaseClient.rpc("record_login"),
+            supabaseClient.from("profiles").update({ last_login: new Date().toISOString(), full_name: name }).eq("id", u.id),
+            supabaseClient.from("login_logs").insert({ user_id: u.id, email: u.email, full_name: name, event: "login", method: "session" })
+          ]).catch(() => {});
+        }
+      } else {
+        // No Supabase session — fall back to localStorage
+        const raw = localStorage.getItem("cl_user");
+        if (!raw) { window.location.href = "login.html"; return; }
+        const u = JSON.parse(raw);
+        const deleted = JSON.parse(localStorage.getItem("cl_deleted_emails") || "[]");
+        if (deleted.includes((u.email || "").toLowerCase())) {
+          localStorage.removeItem("cl_user");
+          window.location.href = "login.html?deleted=1";
+          return;
+        }
+        name = u.name || u.email;
+      }
+
+      // Listen for sign-out events (only redirect on explicit SIGNED_OUT)
+      supabaseClient.auth.onAuthStateChange((event, newSession) => {
+        if (event === "SIGNED_OUT") {
+          localStorage.removeItem("cl_user");
+          window.location.href = "login.html";
+        }
+      });
+    } else {
+      const raw = localStorage.getItem("cl_user");
+      if (!raw) { window.location.href = "login.html"; return; }
+      const u = JSON.parse(raw);
+      name = u.name || u.email;
+    }
+
+    const initials = name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) || "?";
+    document.getElementById("navAvatar").textContent   = initials;
+    document.getElementById("navUsername").textContent = name;
+    document.getElementById("navUser").style.display   = "flex";
+    document.getElementById("navCta").style.display    = "none";
+  })();
+
+  async function logout() {
+    if (supabaseClient) await supabaseClient.auth.signOut();
+    localStorage.removeItem("cl_user");
+    sessionStorage.removeItem("cl_session_logged");
+    window.location.href = "login.html";
+  }
+</script>
+</body>
+</html>
+
